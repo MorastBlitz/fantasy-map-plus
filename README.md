@@ -1,97 +1,129 @@
-# Fantasy Map Plugin for Obsidian
+# Fantasy Map Plus
 
-An Obsidian plugin for displaying interactive fantasy campaign maps with markers, regions, and links to your vault notes.
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![Screenshot of the Fantasy Map plugin in action](docs/showcase.png)](docs/showcase.png)
+English · [Deutsch](README.de.md)
 
-## Features
+An [Obsidian](https://obsidian.md) plugin that turns any image in your vault into an interactive campaign map, with markers,
+regions and links in both directions: from the map to your notes and from your notes to the map.
 
-### Maps
+<img src="docs/showcase.png" width="100%" alt="Screenshot of a hand-drawn fantasy map in Obsidian: the region Duchy of Karador is selected, arrows labeled enemy and vassal connect it to three markers, and the sidebar on the left shows its note, tags and relations">
 
-- Use any image from your vault as a map (world maps, dungeon layouts, city plans, etc.)
-- Create multiple maps and switch between them via the map picker
-- Link maps together in a hierarchy — attach a "local map" to any marker or region and drill down into it, with a back button to navigate up
+<sub>A selected region with its note, tags and relations. The screenshot comes from the original plugin; the sidebar now also has a "Copy link" button.</sub>
 
-### Markers and Regions
+This is a fork of [Fantasy Map](https://github.com/sotirangelo/obsidian-fantasy-map) by sotirangelo. **Fantasy Map Plus adds the
+links from notes to maps**, including map previews inside a note.
 
-- Place **markers** (points of interest) anywhere on the map
-- Draw **polygon regions** and **rectangles** to outline territories, forests, kingdoms, etc.
-- Each feature (marker or region) supports:
-  - **Name** and **description**
-  - **Color** (for regions)
-  - **Main note** — link to an Obsidian note; its content is rendered in a sidebar when selected
-  - **Additional notes** — link multiple related vault notes for easy access
-  - **Tags** — categorize features; clicking a tag searches your vault
-  - **Relations** — connect features to each other with labeled relationships (e.g. "allied with", "trade route to"); displayed as curved arrows on the map.
+## What it does
 
-### Linking from Notes to Maps
+- **Maps** from any PNG, JPEG or WebP image: worlds, cities, dungeons
+- **Markers and regions** with color, description, notes, tags and an optional ring around them
+- **Relations** between places, drawn as labeled arrows
+- **Local maps**: attach a city map to a marker on the world map, open it from there and go back up
+- **Layers** to group places and show or hide them
+- **Scale and distances**: calibrate once, then measure routes over several points
 
-Notes can link back to a map or to a specific marker/region:
+### New in Fantasy Map Plus
 
-- Click **Copy link** in a feature's sidebar to copy a Markdown link, then paste it into any note
-- Run **"Fantasy Map: Copy link to current map"** while a map is open to link to the whole map
-- In the editor, run **"Fantasy Map: Insert link to map"** to choose a map (and optionally a feature) and insert the link at the cursor; any selected text becomes the link text
+- **Links from notes** that open a map and select a place, in Reading view and while editing
+- **Map previews** in a note: a clickable excerpt with the place highlighted
+- **Three link styles**, set once or chosen each time
+- **A menu on the ribbon icon** with all functions, and a settings page
 
-Clicking such a link opens the map, selects the feature and pans to it. Links use the format
-`obsidian://fantasy-map?map=<map>&feature=<feature>`, where `map` and `feature` may be either the
-ID or the name (case-insensitive), so you can also write links by hand, e.g.
-`[The Capital](obsidian://fantasy-map?map=World&feature=Capital)`.
+## What you need
 
-Links come in three styles, chosen in the plugin settings (or asked for each time):
+| | |
+| --- | --- |
+| **Obsidian** | Version 1.12.4 or later |
+| **A map** | An image file; it can be in your vault already or be imported when you create the map |
 
-- **Text link** — `[Capital](obsidian://…)`
-- **Text link with icon** — `[📍 Capital](obsidian://…)`
-- **Map preview** — a clickable excerpt of the map with the feature highlighted:
+The plugin's interface is in English.
 
-  ````
-  ```fantasy-map
-  map: World
-  feature: Capital
-  height: 250
-  view: full
-  ```
-  ````
+## Installing
 
-  `feature`, `height` and `view` are optional; `view: full` shows the whole map instead of zooming to the feature.
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/MorastBlitz/fantasy-map-plus/releases/latest).
+2. In your vault, create the folder `.obsidian/plugins/fantasy-map-plus` and put the three files into it. `.obsidian` is a hidden
+   folder; on a Mac, Cmd+Shift+. shows it in Finder.
+3. Restart Obsidian and switch on **Fantasy Map Plus** under Settings > Community plugins.
 
-All of these functions are also available from the map icon in the left ribbon.
+To update, replace the three files. Your maps are in `data.json` in the same folder, so leave that file alone.
 
-### Layers
+**Already using the original Fantasy Map?** Switch it off first; the two cannot run at the same time. The
+[user guide](docs/guide.md#moving-from-the-original-fantasy-map) explains how to bring your maps along.
 
-- Organize features (markers or regions) into named layers
-- Toggle layer visibility using the built-in layer control
+## Your first map
 
-### Scale and Measurement
+1. Click the map icon in the ribbon on the left and choose **Create new map**.
+2. Enter a name and pick an image with **Browse**.
+3. Right-click a place on the map and choose **Add marker here**. The first time, the plugin asks for the name of a layer.
+4. Fill in the name, link a note if you like, and save.
+5. Click the marker, then **Copy link** in the sidebar, and paste the link into any note.
 
-For when calculating distances matters in your campaign:
+Everything else is in the **[user guide](docs/guide.md)**.
 
-- **Set scale** by clicking two points on the map and entering the real-world distance between them
-- A dynamic **scale bar** appears once scale is calibrated
-- **Measure distance** between any two points using the ruler tool
+## Links and previews in notes
 
-## Usage
+A link opens the map, selects the place and moves the map to it. Names work as well as IDs, so you can write links by hand:
 
-### Getting Started
+```md
+[The Capital](obsidian://fantasy-map?map=World&feature=Capital)
+```
 
-1. Install the plugin in Obsidian.
-2. Click the map icon in the ribbon or run the **"Fantasy Map: Create new map"** command.
-3. Enter a name and select an image file from your vault.
-4. Create a **layer** using the layers button in the bottom-right toolbar — you need at least one layer before adding features.
+A preview is a code block:
 
-## FAQ
+````md
+```fantasy-map
+map: World
+feature: Capital
+```
+````
 
-### What image formats are supported?
+## Your data
 
-The plugin supports common image formats including png, jpeg, and webp. Make sure your map image is stored in your vault.
+Maps, places and settings are stored in `.obsidian/plugins/fantasy-map-plus/data.json` in your vault, and the images stay where
+they are. Back up this file along with your notes. The plugin sends nothing over the network.
 
-### Where are the map data and features stored?
+## Known limits
 
-Currently, the plugin uses Obsidian's plugin data storage to save map configurations,
-layers, features, and their properties. This means all your map data is stored within your vault.
+- **Changes to regions with the toolbar are not saved.** Reshaping, moving or deleting with the three tools below the divider only
+  lasts until the map is reloaded. To delete for good, use **Delete** in the sidebar; to change a shape, draw it again. Dragging
+  markers is saved.
+- Relations only connect places on the same map.
+- One map is open at a time; opening another replaces it in the same tab.
 
-Storing the data in the vault allows for easy backup and portability,
-especially for users who sync their vault across devices.
+## Development
 
-### Can I use this plugin for non-fantasy maps?
+To build the plugin yourself, you need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22:
 
-Sure! You just need an image-based map of any kind.
+```sh
+git clone https://github.com/MorastBlitz/fantasy-map-plus && cd fantasy-map-plus
+npx pnpm@11.5.0 install --frozen-lockfile
+npx pnpm@11.5.0 build
+```
+
+This creates `main.js` and `styles.css` in the project folder.
+
+| Command | Purpose |
+| --- | --- |
+| `npx pnpm@11.5.0 dev` | Build and rebuild on every change |
+| `npx pnpm@11.5.0 build` | Build for use |
+| `npx pnpm@11.5.0 typecheck` | Check types |
+| `npx pnpm@11.5.0 lint` | Check code style |
+
+| Folder | Contents |
+| --- | --- |
+| `src/map/` | Map view, layers, places, scale and measuring |
+| `src/modals/`, `src/components/` | Dialogs, toolbar and sidebar (Svelte) |
+| `src/links.ts`, `src/editorLinks.ts`, `src/preview.ts` | Links and previews in notes |
+| `src/schemas.ts` | Format of the stored data |
+
+## Credits
+
+- [Fantasy Map](https://github.com/sotirangelo/obsidian-fantasy-map) by sotirangelo (MIT) is the plugin this one is based on.
+- [Leaflet](https://leafletjs.com) (BSD-2-Clause) displays the map, [Leaflet-Geoman](https://github.com/geoman-io/leaflet-geoman) (MIT) provides the drawing tools.
+- [Svelte](https://svelte.dev) (MIT) and [Valibot](https://valibot.dev) (MIT) are used for the interface and for checking the stored data.
+
+## License
+
+[MIT License](LICENSE), for the original plugin as well as for the additions. The license does not cover your map images: if you
+share maps made by others, their terms apply. Fantasy Map Plus is a community project and not affiliated with Obsidian.

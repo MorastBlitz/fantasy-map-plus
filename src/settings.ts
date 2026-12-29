@@ -1,6 +1,7 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
 import type FantasyMapPlugin from "src/main";
 import type { LinkStyle } from "src/types";
+import { REPO_URL } from "src/config";
 
 const LINK_STYLE_OPTIONS: Record<LinkStyle, string> = {
   ask: "Ask each time",
@@ -49,6 +50,15 @@ export class FantasyMapSettingTab extends PluginSettingTab {
             this.plugin.settings.previewHeight = height;
             await this.plugin.saveSettings();
           }),
+      );
+
+    new Setting(containerEl)
+      .setName("Documentation and source code")
+      .setDesc("User guide, license and source code.")
+      .addButton((button) =>
+        button.setButtonText("Open on GitHub").onClick(() => {
+          window.open(REPO_URL, "_blank");
+        }),
       );
   }
 }
