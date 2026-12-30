@@ -3,6 +3,9 @@ import type FantasyMapPlugin from "src/main";
 import type { LinkStyle } from "src/types";
 import { REPO_URL } from "src/config";
 
+const GUIDE_URL = `${REPO_URL}/blob/main/docs/guide.md`;
+const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
+
 const LINK_STYLE_OPTIONS: Record<LinkStyle, string> = {
   ask: "Ask each time",
   text: "Text link",
@@ -52,12 +55,26 @@ export class FantasyMapSettingTab extends PluginSettingTab {
           }),
       );
 
+    new Setting(containerEl).setName("About this plugin").setHeading();
+
     new Setting(containerEl)
-      .setName("Documentation and source code")
-      .setDesc("User guide, license and source code.")
+      .setName(`Version ${this.plugin.manifest.version}`)
+      .setDesc(
+        "Source code and new versions on GitHub. Free and open source.",
+      )
       .addButton((button) =>
-        button.setButtonText("Open on GitHub").onClick(() => {
+        button.setButtonText("User guide").onClick(() => {
+          window.open(GUIDE_URL, "_blank");
+        }),
+      )
+      .addButton((button) =>
+        button.setButtonText("GitHub").onClick(() => {
           window.open(REPO_URL, "_blank");
+        }),
+      )
+      .addButton((button) =>
+        button.setButtonText("License").onClick(() => {
+          window.open(LICENSE_URL, "_blank");
         }),
       );
   }

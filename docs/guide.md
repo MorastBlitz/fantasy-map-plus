@@ -179,7 +179,7 @@ All commands are in the command palette, where you can also assign shortcuts to 
 | --- | --- | --- |
 | Link style | Style of new links, or ask each time | Ask each time |
 | Preview height | Height of previews in pixels | 300 |
-| Documentation and source code | Opens this project on GitHub | |
+| About this plugin | Version and links to this guide, the project on GitHub and the license | |
 
 ## Moving from the original Fantasy Map
 

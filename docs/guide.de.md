@@ -182,7 +182,7 @@ Alle Befehle stehen in der Befehlspalette; dort kannst du ihnen auch Tastenkürz
 | --- | --- | --- |
 | Link style | Art neuer Links oder jedes Mal fragen | Ask each time |
 | Preview height | Höhe der Vorschau in Pixeln | 300 |
-| Documentation and source code | Öffnet dieses Projekt auf GitHub | |
+| About this plugin | Version und Links zur englischen Anleitung, zum Projekt auf GitHub und zur Lizenz | |
 
 ## Umstieg vom ursprünglichen Fantasy Map
 
